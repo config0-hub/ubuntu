@@ -17,9 +17,6 @@
 
 def run(stackargs):
 
-    stackargs["add_cluster"] = False
-    stackargs["add_instance"] = False
-
     # instantiate stack
     stack = newStack(stackargs)
 

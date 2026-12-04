@@ -18,10 +18,6 @@
 def run(stackargs):
     """Create and bootstrap an EC2 server instance."""
 
-    # Do not add cluster and instance
-    stackargs["add_cluster"] = False
-    stackargs["add_instance"] = False
-
     # instantiate stack
     stack = newStack(stackargs)
 
@@ -42,11 +38,6 @@ def run(stackargs):
     stack.parse.add_required(key="bootstrap_for_exec",
                              types="bool",
                              default="true")
-
-    stack.parse.add_optional(key="config_network",
-                             choices=["private", "public"],
-                             tags="server",
-                             default="public")
 
     stack.parse.add_optional(key="sg_id",
                              tags="server",
@@ -106,14 +97,6 @@ def run(stackargs):
                              tags="server",
                              types="str")
 
-    stack.parse.add_optional(key="volume_mountpoint",
-                             tags="server",
-                             types="str")
-
-    stack.parse.add_optional(key="volume_fstype",
-                             tags="server",
-                             types="str")
-
     # tags and labels
     stack.parse.add_optional(key="cloud_tags_hash",
                              tags="server,bootstrap",
@@ -134,8 +117,6 @@ def run(stackargs):
 
     arguments = stack.get_tagged_vars(tag="server",
                                       output="dict")
-
-    arguments["timeout"] = 600
 
     human_description = "Instruction: Creates a Server on Ec2"
     inputargs = {

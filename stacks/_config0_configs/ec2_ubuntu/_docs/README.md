@@ -18,7 +18,6 @@ Creates an AWS EC2 server instance and optionally bootstraps it for remote execu
 
 | Name | Description | Default |
 |------|-------------|---------|
-| config_network | Configuration for config network (choices: private, public) | public |
 | sg_id | Security group ID | &nbsp; |
 | security_group_ids | Security group ID list | &nbsp; |
 | subnet_ids | Subnet ID list | &nbsp; |
@@ -32,8 +31,6 @@ Creates an AWS EC2 server instance and optionally bootstraps it for remote execu
 | ip_key | Configuration for ip key | public_ip |
 | volume_name | Storage volume name | &nbsp; |
 | volume_size | Storage volume size (GB) | &nbsp; |
-| volume_mountpoint | Volume mount path | &nbsp; |
-| volume_fstype | Volume filesystem type | &nbsp; |
 | cloud_tags_hash | Resource tags for cloud provider | &nbsp; |
 | user | Configuration for user | ubuntu |
 
