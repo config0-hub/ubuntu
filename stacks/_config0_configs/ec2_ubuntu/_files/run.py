@@ -83,11 +83,6 @@ def run(stackargs):
                              tags="server",
                              types="str")
 
-    stack.parse.add_optional(key="ip_key",
-                             tags="bootstrap",
-                             types="str",
-                             default="public_ip")
-
     # extra disk
     stack.parse.add_optional(key="volume_name",
                              tags="server",
@@ -99,12 +94,7 @@ def run(stackargs):
 
     # tags and labels
     stack.parse.add_optional(key="cloud_tags_hash",
-                             tags="server,bootstrap",
-                             types="str")
-
-    stack.parse.add_optional(key="user",
-                             tags="bootstrap",
-                             default="ubuntu",
+                             tags="server",
                              types="str")
 
     # Add substacks

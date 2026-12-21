@@ -1,7 +1,7 @@
-# Host Add and Bootstrap
+# Register a host with Config0
 
-## Description
-This stack adds a host to the config0 engine and performs host bootstrapping operations. It enables seamless integration of standalone hosts into the Config0 platform.
+`bootstrap_ed` registers the hostname and SSH key name with Config0.
+SSM host orders do not need an SSH bootstrap step.
 
 ## Variables
 
@@ -13,13 +13,7 @@ This stack adds a host to the config0 engine and performs host bootstrapping ope
 ### Optional Variables
 | Name | Description | Default |
 |------|-------------|---------|
-| ssh_key_name | Name label for SSH key | null |
-| ip_key | Configuration for ip key | public_ip |
-| user | Configuration for user | ubuntu |
-
-## Dependencies
-
-The code doesn't contain any explicit dependencies (substacks, execgroups, or scripts).
+| ssh_key_name | SSH key name passed to host registration | `null` |
 
 ## License
 <pre>

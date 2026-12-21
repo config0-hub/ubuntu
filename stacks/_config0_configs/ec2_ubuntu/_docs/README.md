@@ -1,7 +1,8 @@
-# AWS EC2 Server with Bootstrap
+# Create an Ubuntu EC2 instance
 
-## Description
-Creates an AWS EC2 server instance and optionally bootstraps it for remote execution with Config0.
+`ec2_ubuntu` calls `aws_ec2_server` to create the instance. By default it then
+calls `bootstrap_ed` to register the host with Config0.
+Set `bootstrap_for_exec` to `false` to skip registration.
 
 ## Variables
 
@@ -10,29 +11,27 @@ Creates an AWS EC2 server instance and optionally bootstraps it for remote execu
 | Name | Description | Default |
 |------|-------------|---------|
 | hostname | Server hostname | &nbsp; |
-| ssh_key_name | Name label for SSH key | &nbsp; |
-| aws_default_region | Default AWS region | us-east-1 |
-| bootstrap_for_exec | Configures whether to bootstrap the server for remote execution | true |
+| ssh_key_name | EC2 key pair name | &nbsp; |
 
 ### Optional Variables
 
 | Name | Description | Default |
 |------|-------------|---------|
+| aws_default_region | AWS region for the instance | `us-east-1` |
+| bootstrap_for_exec | Run `bootstrap_ed` after instance creation | `true` |
 | sg_id | Security group ID | &nbsp; |
-| security_group_ids | Security group ID list | &nbsp; |
+| security_group_ids | Comma-separated security group IDs | &nbsp; |
 | subnet_ids | Subnet ID list | &nbsp; |
 | iam_instance_profile | IAM instance profile | &nbsp; |
 | ami | AMI ID | &nbsp; |
 | ami_filter | AMI filter criteria | &nbsp; |
 | ami_owner | AMI owner ID | &nbsp; |
-| instance_type | EC2 instance type | t3.micro |
-| disksize | Disk size in GB | 20 |
-| disktype | Configuration for disktype | &nbsp; |
-| ip_key | Configuration for ip key | public_ip |
+| instance_type | EC2 instance type | `t3.micro` |
+| disksize | Disk size in GiB | `20` |
+| disktype | Root disk type | &nbsp; |
 | volume_name | Storage volume name | &nbsp; |
-| volume_size | Storage volume size (GB) | &nbsp; |
+| volume_size | Storage volume size (GiB) | &nbsp; |
 | cloud_tags_hash | Resource tags for cloud provider | &nbsp; |
-| user | Configuration for user | ubuntu |
 
 ## Dependencies
 
