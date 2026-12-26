@@ -56,6 +56,20 @@ def run(stackargs):
                              tags="server",
                              types="str")
 
+    # SSM executor installation: the profile and the target tag that let
+    # host orders run on the server.
+    stack.parse.add_optional(key="instance_profile_name",
+                             tags="server",
+                             types="str")
+
+    stack.parse.add_optional(key="managed_tag_key",
+                             tags="server",
+                             types="str")
+
+    stack.parse.add_optional(key="managed_tag_value",
+                             tags="server",
+                             types="str")
+
     # ami info
     stack.parse.add_optional(key="ami",
                              tags="server",

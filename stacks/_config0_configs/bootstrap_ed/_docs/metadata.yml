@@ -1,4 +1,4 @@
-desc: Adds and bootstraps standalone hosts to the Config0 platform
+desc: Registers a standalone host with the Config0 platform. Host orders also need the SSM executor's managed tag on the server
 release: 0.3.0
 author: Gary Leong <gary@config0.com>
 license: GPL-3.0

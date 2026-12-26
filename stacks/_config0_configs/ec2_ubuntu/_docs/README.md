@@ -4,6 +4,11 @@
 calls `bootstrap_ed` to register the host with Config0.
 Set `bootstrap_for_exec` to `false` to skip registration.
 
+Host orders, such as `docker_host_config`, run on the server through SSM. They
+need `instance_profile_name`, `managed_tag_key` and `managed_tag_value` from the
+SSM executor installation. Supply the two managed tag arguments together.
+Without them the server is made, but every host order on it fails.
+
 ## Variables
 
 ### Required Variables
@@ -21,8 +26,11 @@ Set `bootstrap_for_exec` to `false` to skip registration.
 | bootstrap_for_exec | Run `bootstrap_ed` after instance creation | `true` |
 | sg_id | Security group ID | &nbsp; |
 | security_group_ids | Comma-separated security group IDs | &nbsp; |
-| subnet_ids | Subnet ID list | &nbsp; |
+| subnet_ids | Comma-separated subnet IDs | &nbsp; |
 | iam_instance_profile | IAM instance profile | &nbsp; |
+| instance_profile_name | Profile name from the SSM executor installation. Use it or `iam_instance_profile`, not both | &nbsp; |
+| managed_tag_key | SSM executor's target tag key | &nbsp; |
+| managed_tag_value | Matching target tag value | &nbsp; |
 | ami | AMI ID | &nbsp; |
 | ami_filter | AMI filter criteria | &nbsp; |
 | ami_owner | AMI owner ID | &nbsp; |
@@ -32,6 +40,9 @@ Set `bootstrap_for_exec` to `false` to skip registration.
 | volume_name | Storage volume name | &nbsp; |
 | volume_size | Storage volume size (GiB) | &nbsp; |
 | cloud_tags_hash | Resource tags for cloud provider | &nbsp; |
+
+To request an extra volume, supply both `volume_name` and `volume_size`.
+If either is missing, no extra volume is made.
 
 ## Dependencies
 
