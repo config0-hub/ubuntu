@@ -1,4 +1,4 @@
-# Config0 Ubuntu stacks
+# Config0 Ubuntu workflows
 
 `ec2_ubuntu` creates an EC2 instance. By default, `bootstrap_ed` registers the
 host with Config0. Set `bootstrap_for_exec` to `false` to skip registration.

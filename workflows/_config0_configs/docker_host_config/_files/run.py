@@ -15,35 +15,35 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 """
 
-def run(stackargs):
+def run(workflowargs):
 
-    # instantiate authoring stack
-    stack = newStack(stackargs)
+    # instantiate authoring workflow
+    workflow = newWorkflow(workflowargs)
 
     # add default variables
-    stack.parse.add_required(key="hostname",
-                             types="str")
+    workflow.parse.add_required(key="hostname",
+                                types="str")
 
     # selects the ssm_ec2_exec_eventbridge install the host order runs through
-    stack.parse.add_required(key="install_name",
-                             types="str")
+    workflow.parse.add_required(key="install_name",
+                                types="str")
 
     # add host group
-    stack.add_hostgroups("config0-hub:::ubuntu::docker", "install_docker")
+    workflow.add_hostgroups("config0-hub:::ubuntu::docker", "install_docker")
 
     # Initialize
-    stack.init_variables()
-    stack.init_hostgroups()
+    workflow.init_variables()
+    workflow.init_hostgroups()
 
     # install docker on the host
     inputargs = {
         "display": True,
-        "human_description": f"Install Docker on host {stack.hostname}",
+        "human_description": f"Install Docker on host {workflow.hostname}",
         "automation_phase": "infrastructure",
-        "hostname": stack.hostname,
-        "install_name": stack.install_name,
-        "groups": stack.install_docker
+        "hostname": workflow.hostname,
+        "install_name": workflow.install_name,
+        "groups": workflow.install_docker
     }
-    stack.add_groups_to_host(**inputargs)
+    workflow.add_groups_to_host(**inputargs)
 
-    return stack.get_results()
+    return workflow.get_results()

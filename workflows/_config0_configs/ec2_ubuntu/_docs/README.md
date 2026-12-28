@@ -46,7 +46,7 @@ If either is missing, no extra volume is made.
 
 ## Dependencies
 
-### Substacks
+### Subworkflows
 - [config0-hub:::ubuntu::bootstrap_ed](https://api-app.config0.com/web_api/v1.0/stacks/config0-hub/bootstrap_ed)
 - [config0-hub:::aws::aws_ec2_server](https://api-app.config0.com/web_api/v1.0/stacks/config0-hub/aws_ec2_server)
 

@@ -15,26 +15,26 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 """
 
-def run(stackargs):
+def run(workflowargs):
 
-    # instantiate stack
-    stack = newStack(stackargs)
+    # instantiate workflow
+    workflow = newWorkflow(workflowargs)
 
     # Add default variables
-    stack.parse.add_required(key="hostname",
-                             tags="host,bootstrap",
-                             types="str")
+    workflow.parse.add_required(key="hostname",
+                                tags="host,bootstrap",
+                                types="str")
 
-    stack.parse.add_optional(key="ssh_key_name",
-                             tags="host,bootstrap",
-                             default="null",
-                             types="str")
+    workflow.parse.add_optional(key="ssh_key_name",
+                                tags="host,bootstrap",
+                                default="null",
+                                types="str")
 
-    # Initialize Variables in stack
-    stack.init_variables()
+    # Initialize Variables in workflow
+    workflow.init_variables()
 
     # register hostname as a host resource with config0
-    stack.add_host(stack.hostname,
-                   stack.ssh_key_name)
+    workflow.add_host(workflow.hostname,
+                      workflow.ssh_key_name)
 
-    return stack.get_results()
+    return workflow.get_results()
