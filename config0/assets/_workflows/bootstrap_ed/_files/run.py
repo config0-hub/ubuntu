@@ -15,26 +15,9 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 """
 
-def run(workflowargs):
-
-    # instantiate workflow
-    workflow = newWorkflow(workflowargs)
-
-    # Add default variables
-    workflow.parse.add_required(key="hostname",
-                                tags="host,bootstrap",
-                                types="str")
-
-    workflow.parse.add_optional(key="ssh_key_name",
-                                tags="host,bootstrap",
-                                default="null",
-                                types="str")
-
-    # Initialize Variables in workflow
-    workflow.init_variables()
+def run(wf):
+    hostname = wf.required("hostname", tags="host,bootstrap", types="str")
+    ssh_key_name = wf.optional("ssh_key_name", tags="host,bootstrap", default="null", types="str")
 
     # register hostname as a host resource with config0
-    workflow.add_host(workflow.hostname,
-                      workflow.ssh_key_name)
-
-    return workflow.get_results()
+    wf.add_host(hostname, ssh_key_name)

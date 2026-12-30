@@ -15,112 +15,46 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 """
 
-def run(workflowargs):
+def run(wf):
     """Create and bootstrap an EC2 server instance."""
 
-    # instantiate workflow
-    workflow = newWorkflow(workflowargs)
-
-    # Add default variables
-    workflow.parse.add_required(key="hostname",
-                                tags="server,bootstrap",
-                                types="str")
-
-    workflow.parse.add_required(key="ssh_key_name",
-                                tags="server,bootstrap",
-                                types="str")
-
-    workflow.parse.add_required(key="aws_default_region",
-                                default="us-east-1",
-                                tags="server",
-                                types="str")
-
-    workflow.parse.add_required(key="bootstrap_for_exec",
-                                types="bool",
-                                default="true")
-
-    workflow.parse.add_optional(key="sg_id",
-                                tags="server",
-                                types="str")
-
-    workflow.parse.add_optional(key="security_group_ids",  # csv format
-                                tags="server",
-                                types="str")
-
-    workflow.parse.add_optional(key="subnet_ids",
-                                tags="server",
-                                types="str")
+    wf.required("hostname", tags="server,bootstrap", types="str")
+    wf.required("ssh_key_name", tags="server,bootstrap", types="str")
+    wf.required("aws_default_region", default="us-east-1", tags="server", types="str")
+    wf.required("bootstrap_for_exec", types="bool", default="true")
+    wf.optional("sg_id", tags="server", types="str")
+    wf.optional("security_group_ids", tags="server", types="str")  # csv format
+    wf.optional("subnet_ids", tags="server", types="str")
 
     # instance profile
-    workflow.parse.add_optional(key="iam_instance_profile",
-                                tags="server",
-                                types="str")
+    wf.optional("iam_instance_profile", tags="server", types="str")
 
     # SSM executor installation: the profile and the target tag that let
     # host orders run on the server.
-    workflow.parse.add_optional(key="instance_profile_name",
-                                tags="server",
-                                types="str")
-
-    workflow.parse.add_optional(key="managed_tag_key",
-                                tags="server",
-                                types="str")
-
-    workflow.parse.add_optional(key="managed_tag_value",
-                                tags="server",
-                                types="str")
+    wf.optional("instance_profile_name", tags="server", types="str")
+    wf.optional("managed_tag_key", tags="server", types="str")
+    wf.optional("managed_tag_value", tags="server", types="str")
 
     # ami info
-    workflow.parse.add_optional(key="ami",
-                                tags="server",
-                                types="str")
-
-    workflow.parse.add_optional(key="ami_filter",
-                                tags="server",
-                                types="str")
-
-    workflow.parse.add_optional(key="ami_owner",
-                                tags="server",
-                                types="str")
-
-    workflow.parse.add_optional(key="instance_type",
-                                tags="server",
-                                types="str",
-                                default="t3.micro")
-
-    workflow.parse.add_optional(key="disksize",
-                                tags="server",
-                                types="int",
-                                default="20")
-
-    workflow.parse.add_optional(key="disktype",
-                                tags="server",
-                                types="str")
+    wf.optional("ami", tags="server", types="str")
+    wf.optional("ami_filter", tags="server", types="str")
+    wf.optional("ami_owner", tags="server", types="str")
+    wf.optional("instance_type", tags="server", types="str", default="t3.micro")
+    wf.optional("disksize", tags="server", types="int", default="20")
+    wf.optional("disktype", tags="server", types="str")
 
     # extra disk
-    workflow.parse.add_optional(key="volume_name",
-                                tags="server",
-                                types="str")
-
-    workflow.parse.add_optional(key="volume_size",
-                                tags="server",
-                                types="str")
+    wf.optional("volume_name", tags="server", types="str")
+    wf.optional("volume_size", tags="server", types="str")
 
     # tags and labels
-    workflow.parse.add_optional(key="cloud_tags_hash",
-                                tags="server",
-                                types="str")
+    wf.optional("cloud_tags_hash", tags="server", types="str")
 
     # Add subworkflows
-    workflow.add_subworkflow("config0-hub:::ubuntu::bootstrap_ed")
-    workflow.add_subworkflow("config0-hub:::aws::aws_ec2_server")  # use terraform
+    wf.add_subworkflow("config0-hub:::ubuntu::bootstrap_ed")
+    wf.add_subworkflow("config0-hub:::aws::aws_ec2_server")  # use terraform
 
-    # init the workflow namespace
-    workflow.init_variables()
-    workflow.init_subworkflows()
-
-    arguments = workflow.get_tagged_vars(tag="server",
-                                         output="dict")
+    arguments = wf.get_tagged_vars(tag="server", output="dict")
 
     human_description = "Instruction: Creates a Server on Ec2"
     inputargs = {
@@ -129,14 +63,12 @@ def run(workflowargs):
         "human_description": human_description
     }
 
-    workflow.aws_ec2_server.insert(display=None,
-                                   **inputargs)
+    wf.workflows.aws_ec2_server.insert(display=None, **inputargs)
 
     # this will register server as a host for remote execution
-    if workflow.get_attr("bootstrap_for_exec"):
+    if wf.get_attr("bootstrap_for_exec"):
         # Call to bootstrap_ed to config0
-        arguments = workflow.get_tagged_vars(tag="bootstrap",
-                                             output="dict")
+        arguments = wf.get_tagged_vars(tag="bootstrap", output="dict")
 
         inputargs = {
             "arguments": arguments,
@@ -144,7 +76,4 @@ def run(workflowargs):
             "human_description": "Bootstraps host to Jiffy database"
         }
 
-        workflow.bootstrap_ed.insert(display=None,
-                                     **inputargs)
-
-    return workflow.get_results()
+        wf.workflows.bootstrap_ed.insert(display=None, **inputargs)

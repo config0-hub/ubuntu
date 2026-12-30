@@ -15,35 +15,22 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 """
 
-def run(workflowargs):
-
-    # instantiate authoring workflow
-    workflow = newWorkflow(workflowargs)
-
-    # add default variables
-    workflow.parse.add_required(key="hostname",
-                                types="str")
+def run(wf):
+    hostname = wf.required("hostname", types="str")
 
     # selects the ssm_ec2_exec_eventbridge install the host order runs through
-    workflow.parse.add_required(key="install_name",
-                                types="str")
+    install_name = wf.required("install_name", types="str")
 
     # add host group
-    workflow.add_hostgroups("config0-hub:::ubuntu::docker", "install_docker")
-
-    # Initialize
-    workflow.init_variables()
-    workflow.init_hostgroups()
+    wf.add_hostgroups("config0-hub:::ubuntu::docker", "install_docker")
 
     # install docker on the host
     inputargs = {
         "display": True,
-        "human_description": f"Install Docker on host {workflow.hostname}",
+        "human_description": f"Install Docker on host {hostname}",
         "automation_phase": "infrastructure",
-        "hostname": workflow.hostname,
-        "install_name": workflow.install_name,
-        "groups": workflow.install_docker
+        "hostname": hostname,
+        "install_name": install_name,
+        "groups": wf.install_docker
     }
-    workflow.add_groups_to_host(**inputargs)
-
-    return workflow.get_results()
+    wf.add_groups_to_host(**inputargs)
